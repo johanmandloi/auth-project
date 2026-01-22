@@ -1,0 +1,126 @@
+<html>
+
+    <head>
+
+        <title>Register</title>
+        
+        <style>
+
+            * 
+            { 
+                margin: 0; 
+                padding: 0; 
+                box-sizing: border-box; 
+            }
+
+            body 
+            {
+                font-family: Arial, Helvetica, sans-serif;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: rgb(13, 13, 55);
+                color: antiquewhite;
+            }
+            
+            div 
+            {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+                justify-content: center;
+                font-size: larger;
+            }
+            
+            form
+            {
+                display: flex; 
+                flex-direction: column; 
+                gap: 10px;
+                align-items: center;
+                justify-content: center;
+            
+            }
+
+            input 
+            {
+                font-size: large;
+                padding: 5px;
+                border-radius: 5px;
+                border: 3px solid rgb(15, 15, 147);
+                width: 500px;
+                margin: 2px;
+            }
+            
+            button 
+            {
+                font-size: large;
+                padding: 8px;
+                background-color: rgb(6, 6, 114);
+                color: antiquewhite;
+                margin: 2px;
+                border-radius: 10px;
+            }
+            
+            button:hover 
+            {
+                background-color: rgb(9, 9, 171);
+                cursor: pointer;
+            }
+        
+            a 
+            {
+                color: antiquewhite; 
+                text-decoration: none; 
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <div>
+        
+            <h1>WELCOME NEW USER</h1>
+        
+            <form action="/register" method="POST">
+        
+                <input type="text" name="fullName" placeholder="Full Name" required>
+        
+                <input type="text" name="username" placeholder="Username" required>
+        
+                <input type="email" name="email" placeholder="Email" required>
+        
+                <input type="password" name="password" placeholder="Password" required>
+        
+                <button type="submit">SIGN - IN</button>
+        
+            </form>
+        
+            <p>Already have an account? <a href="/login">LOG-IN</a></p>
+        
+            <p><a href="/">Back to Home</a></p>
+        
+        </div>
+    
+        <script>
+        
+            const params = new URLSearchParams(window.location.search);
+            
+            if (params.get("error") === "empty") 
+            {
+                alert("PLEASE FILL ALL THE FIELDS!");
+            }
+
+            if (params.get("error") === "exists") 
+            {
+                alert("USER ALREADY EXISTS!");
+            }
+
+        </script>
+
+    </body>
+
+</html>
